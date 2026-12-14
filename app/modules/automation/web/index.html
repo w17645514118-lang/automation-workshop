@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>自动化工坊</title>
+  <link rel="stylesheet" href="./workshop.css?v=da3b9ca280b9">
+  <script src="./workshop.js?v=5b44e5720fe7" defer></script>
+</head>
+<body>
+  <aside class="rail" id="detail-nav" hidden>
+    <a class="brand" href="./" aria-label="自动化工坊首页"><span class="mark" aria-hidden="true">工</span>自动化工坊</a>
+    <nav aria-label="工坊导航">
+      <button class="nav" data-tab="home">返回工坊</button>
+      <button id="draft-nav" class="nav" data-tab="drafts" >SOP 工作台</button>
+      <button id="app-nav" class="nav" data-tab="apps">已发布应用</button>
+      <a class="nav" href="/#usage/automation" target="_top">我的使用记录</a>
+    </nav>
+  </aside>
+  <main id="workshop-main">
+    <header class="top">
+      <div><h1 id="page-title">自动化工坊</h1><p id="page-caption">整理重复工作，确认步骤后运行并回查结果。</p></div>
+      <button class="primary" id="new-draft">创建流程</button>
+    </header>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <div id="overview">
+      <section class="v8-card automation-intro" aria-label="流程工坊简介">
+        <img src="./v8-flow-illustration.png" width="72" height="72" alt="">
+        <div><h2>整理步骤，执行重复工作</h2><p>查看流程、发起运行，并追踪执行结果。</p></div>
+      </section>
+      <div class="overview-toolbar">
+        <nav aria-label="工坊栏目">
+          <button type="button" class="secondary" id="view-all-flows">已发布应用</button>
+          <button type="button" class="secondary" data-tab="drafts">SOP 工作台</button>
+          <button class="v8-link" type="button" id="focus-runs">运行记录</button>
+        </nav>
+        <form id="overview-search">
+          <input type="search" id="flow-query" maxlength="120" aria-label="搜索流程名称" placeholder="搜索流程名称">
+          <button class="secondary" type="submit">搜索</button>
+        </form>
+      </div>
+      <div class="v8-grid system-a-flow-grid">
+        <section class="v8-card v8-flows" aria-labelledby="flow-title">
+          <header class="v8-card-head"><div><h2 id="flow-title">我的流程</h2><p>选择流程查看配置与运行方式</p></div></header>
+          <div id="overview-flow" class="v8-flow-info" aria-live="polite"><p>正在读取可用流程…</p></div>
+        </section>
+        <section class="v8-card v8-create-flow" aria-labelledby="create-flow-title">
+          <h2 id="create-flow-title">创建新流程</h2>
+          <p>先明确输入资料、步骤与预期结果，再创建 SOP 草稿。</p>
+          <button id="overview-create" class="secondary" type="button">创建新流程</button>
+          <p>也可以从会话开始，整理已有的业务说明。</p>
+          <button id="open-workspace-chat" class="v8-link" type="button">打开会话</button>
+        </section>
+      </div>
+      <section class="v8-card v8-recent" aria-labelledby="recent-title">
+        <header class="v8-card-head"><h2 id="recent-title" tabindex="-1">最近运行记录</h2><a class="v8-link" href="/#usage/automation" target="_top">我的使用记录</a></header>
+        <p>查看所选流程的执行步骤和结果。</p>
+        <div id="overview-run" class="v8-run-info" aria-live="polite"><p>正在读取运行记录…</p></div>
+        <button id="view-all-runs" class="secondary" type="button" hidden>查看运行记录</button>
+      </section>
+    </div>
+    <section id="draft-screen" class="layout" hidden>
+      <div class="library">
+        <label class="sr" for="search">搜索草稿</label>
+        <input id="search" type="search" placeholder="搜索应用或文档">
+        <p class="count" id="count"></p>
+        <div id="draft-list"></div>
+      </div>
+      <article id="details" class="details" aria-label="草稿详情"></article>
+    </section>
+    <section id="app-screen" class="details catalog" hidden aria-label="已发布应用"></section>
+  </main>
+  <dialog id="upload-dialog">
+    <form id="upload">
+      <h2>创建 SOP 草稿</h2>
+      <p class="helper">上传文档或填写说明后核对草稿。目标账号由管理员配置，请勿在这里填写登录凭据。</p>
+      <fieldset class="sop-source-options">
+        <legend>提供流程的方式</legend>
+        <label><input type="radio" name="sop-source" value="file" checked>上传 SOP 文档</label>
+        <label><input type="radio" name="sop-source" value="text">用文字描述 SOP</label>
+      </fieldset>
+      <label id="sop-file-group">流程文件<input type="file" name="file" accept=".docx,.pdf,.png,.jpg,.jpeg,.txt,.md" required></label>
+      <label id="sop-text-group" hidden>SOP 说明<textarea name="text" maxlength="8192" rows="6"
+        placeholder="说明要做什么、在哪核对、如何判断成功及遇到异常怎么办" disabled></textarea></label>
+      <details><summary>使用管理员确认的站点操作单</summary>
+        <p>单号查询后直接提交的流程可上传以下格式的文本。控件编号、前后状态和回执须与所选站点的配置一致。</p>
+        <pre>站点操作单
+流程：填写流程名称
+填入本次业务单号：输入控件编号
+核对并提交：提交控件编号
+提交前状态：填写原状态
+提交后状态：填写预期状态
+成功回执：填写回执原文</pre>
+      </details>
+      <label>流程补充说明<textarea name="notes" maxlength="2000" rows="4" placeholder="补充影响试跑的业务规则（可选）"></textarea></label>
+      <p id="upload-status" class="helper" role="status"></p>
+      <div class="actions"><button id="upload-cancel" type="button" class="secondary">取消</button><button type="submit" class="primary">生成待核对草稿</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
